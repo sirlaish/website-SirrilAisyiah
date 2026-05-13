@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi Struktur Data</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, purple, grey);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: purple;
+      color: white;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .materi-page {
+      display: none;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    .materi-page.active {
+      display: block;
+    }
+
+    
+    .materi-page h2 {
+      color: gray;
+      margin-bottom: 15px;
+    }
+
+    .materi-page p {
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .materi-page pre {
+      background: white;
+      color: purple;
+      padding: 15px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: purple;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: white;
+      background: purple;
+      
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: purple;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Materi Struktur Data</h1>
+    <p>Klik materi untuk melihat penjelasan lengkap</p>
+  </header>
+
+  <div class="container">
+
+    <div id="homePage">
+      <div class="grid">
+        <div class="card" onclick="showMateri('stack')">
+          <h3>Stack</h3>
+          <p>Struktur data LIFO</p>
+        </div>
+
+        <div class="card" onclick="showMateri('infix')">
+          <h3>Infix ke Postfix</h3>
+          <p>Operator di tengah</p>
+        </div>
+
+        <div class="card" onclick="showMateri('prefix')">
+          <h3>Infix ke Prefix</h3>
+          <p>Operator di depan</p>
+        </div>
+
+        <div class="card" onclick="showMateri('postfix')">
+          <h3>Prefix ke Infix</h3>
+          <p>Operator di belakang</p>
+        </div>
+
+        <div class="card" onclick="showMateri('queue')">
+          <h3>Queue</h3>
+          <p>Struktur data FIFO</p>
+        </div>
+
+        <div class="card" onclick="showMateri('deque')">
+          <h3>Deque</h3>
+          <p>Double Ended Queue</p>
+        </div>
+
+        <div class="card" onclick="showMateri('bubble')">
+          <h3>Bubble Sort</h3>
+          <p>Sorting sederhana</p>
+        </div>
+
+        <div class="card" onclick="showMateri('selection')">
+          <h3>Selection Sort</h3>
+          <p>Mencari nilai minimum</p>
+        </div>
+
+        <div class="card" onclick="showMateri('insertion')">
+          <h3>Insertion Sort</h3>
+          <p>Menyisipkan data</p>
+        </div>
+
+        <div class="card" onclick="showMateri('quick')">
+          <h3>Quick Sort</h3>
+          <p>Sorting cepat</p>
+        </div>
+
+        <div class="card" onclick="showMateri('rekursif')">
+          <h3>Rekursif</h3>
+          <p>Fungsi memanggil diri sendiri</p>
+        </div>
+
+        <div class="card" onclick="showMateri('sequential')">
+          <h3>Sequential Search</h3>
+          <p>Pencarian berurutan</p>
+        </div>
+
+        <div class="card" onclick="showMateri('binary')">
+          <h3>Binary Search</h3>
+          <p>Pencarian membagi dua</p>
+        </div>
+
+        <div class="card" onclick="showMateri('hashing')">
+          <h3>Hashing</h3>
+          <p>Penyimpanan dengan hash</p>
+        </div>
+
+        <div class="card" onclick="showMateri('merge')">
+          <h3>Merge Sort</h3>
+          <p>Divide and conquer</p>
+        </div>
+
+        <div class="card" onclick="showMateri('counting')">
+          <h3>Counting Sort</h3>
+          <p>Sorting berdasarkan hitungan</p>
+        </div>
+
+        <div class="card" onclick="showMateri('linkedlist')">
+          <h3>Linked List</h3>
+          <p>Node saling terhubung</p>
+        </div>
+
+        <div class="card" onclick="showMateri('tree')">
+          <h3>Tree</h3>
+          <p>Struktur data bercabang</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN MATERI -->
+
+    <div id="stack" class="materi-page">
+        <h2>Materi Stack</h2>
+
+      <div class="card">
+        <h2>Pengertian Stack</h2>
+        <p>
+          Stack merupakan struktur data linier yang mengikuti prinsip <b>Las-In-First-Out / LIFO (terakhir masuk, pertama keluar).</b> Stack dapat menampung banyak elemen, dan elemen terakhir yang ditambahkan adalah elemen pertama yang dihapus. Stack dapat diimpleementasikan dengan menggunakan array atau linked list.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Contoh Konsep Stack</h2>
+        <img src="buku.png">
+        <p>Jika kita ingin mengambil buku pada tumpukan buku tersebut, maka buku yang dapat kita ambil adalah buku yang berada di posisi teratas. Jika ingin mengambil buku yang berada di posisi paling bawah, maka kita harus mengambil buku-buku yang berada di posisi atasnya terlebih dahulu. Begitu juga ketika terdapat penambahan buku baru, maka buku baru ini akan berada di posisi paling atas.</p>
+      </div>
+
+      <div class="card">
+        <h2>Visualisasi Stack</h2>
+        <img src="visualisasi.png">
+        <p>Gambar tersebut menunjukkan cara kerja struktur data stack yang menggunakan prinsip Last In, First Out (LIFO), yaitu data yang terakhir masuk akan keluar lebih dulu. Terlihat tiga elemen dalam stack, yaitu 1 di bawah, 2 di tengah, dan 3 di atas, dengan angka 3 sebagai TOP (elemen teratas). Sebelumnya ada angka 4 yang sudah dihapus melalui operasi pop, sehingga sekarang tersisa tiga elemen dengan ukuran stack sebesar 3. Operasi pada stack dilakukan di bagian atas, seperti push untuk menambah, pop untuk menghapus, dan peek untuk melihat elemen teratas tanpa menghapusnya.</p>
+      </div>
+
+      <div class="card">
+        <h2>Operasi Dasar</h2>
+        <ul>
+          <li>Push yaitu  menambahkan eleman baru ke dalam tumpukan</li>
+          <li>Pop yaitu menghapus dan mengembalikan elemen teratas dari tumpukan</li>
+          <li>Peek yaitu mengambalikan elemen teratas (terakhir) pada tumpukan</li>
+          <li>isEmpty yaitu memeriksa apakah tumpukan kosong atau mengembalikan nilai true jika tumpukan kosong, jika tidak maka mengembalikan nilai false</li>
+          <li>isFull yaitu mengembalikan nilai true jika stack penuh, jika tidak makan akan mengembalikan nilai False</li>
+          <li>Size yaitu menentukan jumlah elemen dalam tumpukan.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Operasi Push</h2>
+        <img src="push.png">
+        <p>Push merupakan operasi menambahkan item ke dalam tumpukan. Jika tumpukan sudah penuh, maka dikatakan terjadi kondisi Overflow </p>
+        <ul>
+          <li>Sebelum memasukkan elemen ke dalam tumpukan, kita periksa terlebih dahulu apakah tumpukan sudah penuh</li>
+          <li>Jika tumpukan sudah penuh (top == capacity-1), maka terjadi Stack Overflow dan kita tidak dapat memasukkan elemen ke dalam tumpukan</li>
+          <li>Jika tidak, kita menambah nilai top sebesar 1 (top = top + 1) dan nilai baru tersebut dimasukkan pada posisi teratas</li>
+          <li>Elemen-elemen dapat dimasukkan ke dalam tumpukan hingga mencapai kapasitas tumpukan</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>PUSH</h2>
+        <pre>
+def push(self, x):
+    
+    if self.top == self.capacity - 1:
+        print("Stack Overflow")
+        return
+    
+    self.top += 1
+    
+    self.arr[self.top] = x
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Operasi POP</h2>
+        <img src="pop.png">
+        <p>POP merupakan operassi yang menghapus item dari tumpukan. Item dikeluarkan dalam urutan terbalik dari urutan saat dimasukkan. Jika tumpukan kosong, maka dikatakan terjadi  kondisi Underflow</p>
+        <ul>
+          <li>Sebelum mengeluarkan elemen dari tumpukan, kita periksa apakah tumpukan kosong</li>
+          <li>Jika tumpukan kosong (top == -1), maka terjadi Stack Underflow dan kita tidak dapat menghapus elemen apa pun dari tumpukan</li>
+          <li> Jika tidak, kita menyimpan nilai di top, mengurangi nilai top sebesar 1 (top = top – 1) dan mengembalikan nilai top yang tersimpan</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>POP</h2>
+        <pre>
+def pop(self):
+    
+    if self.top == -1:
+        print("Stack Underflow")
+        return -1
+    
+    value = self.arr[self.top]
+    self.top -= 1
+ 
+    return value
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Operasi Peek</h2>
+        <p>Mengembalikan elemen teratas dari tumpukan</p>
+        <ul>
+          <li>Sebelum mengembalikan elemen teratas dari tumpukan, kita periksa apakah tumpukan tersebut kosong</li>
+          <li>Jika tumpukan kosong (top == -1), kita cukup mencetak “Tumpukan kosong”</li>
+          <li>Jika tidak, kita kembalikan elemen yang tersimpan di indeks = top</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>PEEK</h2>
+        <pre>
+def peek(self):
+  
+    if self.top == -1:
+        print("Stack is Empty")
+        return -1
+  
+    return self.arr[self.top]
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Operasi isEmpty</h2>
+        <p>Operasi isEmpty adalah operasi yang mengembalikan nilai true jika tumpukan kosong, jika tidak, mengembalikan nilai false</p>
+        <ul>
+          <li>Periksa nilai top di dalam tumpukan</li>
+          <li>Jika (top == -1), maka tumpukan kosong, jadi kembalikan true</li>
+          <li>Jika tidak, tumpukan tidak kosong sehingga mengembalikan nilai false</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>isEmpty</h2>
+        <pre>
+def isEmpty(self):
+   
+    return self.top == -1
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Operasi isFull</h2>
+        <p>isFull adalah operasi embalikan nilai true jika stack penuh, jika tidak, false</p>
+        <ul>
+          <li>Periksa nilai top di dalam tumpukan</li>
+          <li>Jika (top == capacity-1), maka stack sudah penuh, jadi kembalikan true</li>
+          <li>Jika tidak, berarti stack belum penuh sehingga mengembalikan nilai false</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>isFull</h2>
+        <pre>
+def isFull(self):
+    return self.top == self.capacity - 1
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Operasi Size</h2>
+        <p>Operasi size adalah operasi yang digunakan untuk mengetahui jumlah elemen yang ada di dalam stack saat ini</p>
+        <ul>
+          <li>Periksa nilai top pada tumpukan</li>
+          <li>Jumlah elemen dalam stack dapat dihitung dengan rumus: size = top + 1</li>
+          <li>Jika top == -1, maka stack kosong sehingga ukuran (size) = 0</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>SIZE</h2>
+        <pre>
+def size(self):
+    return len(self.arr)
+
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2> Implementasi stack menggunakan List Python</h2>
+        <pre>
+stack = []
+
+stack.append('A')
+stack.append('B')
+stack.append('C')
+print("Stack: ", stack)
+topElement = stack[-1]
+print("Peek: ", topElement)
+poppedElement = stack.pop()
+print("Pop: ", poppedElement)
+print("Stack after Pop: ", stack)
+isEmpty = not bool(stack)
+print("isEmpty: ", isEmpty)
+print("Size: ",len(stack))
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Output</h2>
+        <pre>
+
+Stack:  ['A', 'B', 'C']
+Peek:  C
+Pop:  C
+Stack after Pop:  ['A', 'B']
+isEmpty:  False
+Size:  2
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2> Implementasi Stack menggunakan Linked List</h2>
+        <pre>
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+class Stack:
+  def __init__(self):
+    self.head = None
+    self.size = 0
+
+  def push(self, value):
+    new_node = Node(value)
+    if self.head:
+      new_node.next = self.head
+    self.head = new_node
+    self.size += 1
+
+  def pop(self):
+    if self.isEmpty():
+      return "Stack is empty"
+    popped_node = self.head
+    self.head = self.head.next
+    self.size -= 1
+    return popped_node.value
+
+  def peek(self):
+    if self.isEmpty():
+      return "Stack is empty"
+    return self.head.value
+
+  def isEmpty(self):
+    return self.size == 0
+
+  def stackSize(self):
+    return self.size
+
+  def traverseAndPrint(self):
+    currentNode = self.head
+    while currentNode:
+      print(currentNode.value, end=" -> ")
+      currentNode = currentNode.next
+    print()
+
+myStack = Stack()
+myStack.push('A')
+myStack.push('B')
+myStack.push('C')
+
+print("LinkedList: ", end="")
+myStack.traverseAndPrint()
+print("Peek: ", myStack.peek())
+print("Pop: ", myStack.pop())
+print("LinkedList after Pop: ", end="")
+myStack.traverseAndPrint()
+print("isEmpty: ", myStack.isEmpty())
+print("Size: ", myStack.stackSize())
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Output</h2>
+        <pre>
+LinkedList: C -> B -> A -> 
+Peek:  C
+Pop:  C
+LinkedList after Pop: B -> A -> 
+isEmpty:  False
+Size:  2
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="queue" class="materi-page">
+      <h2>Meteri Queue</h2>
+      <div class="card">
+      <h2>Pengertian Queue</h2>
+      <img src="dq.png">
+      <p>Queue atau antrian adalah kumpulan barang yang tertata rapi di mana penambahan barang baru terjadi di salah satu ujung, yang disebut "belakang," dan penghapusan barang yang sudah ada terjadi di ujung lainnya, yang umumnya disebut "depan." Prinsip penataan ini terkadang disebut FIFO, first-in first-out (masuk pertama keluar pertama). Ini juga dikenal sebagai "first-come first-served" (datang pertama dilayani pertama).</p>
+      </div>
+
+      <div class="card">
+      <h2>Operasi Dasar</h2>
+      <ul>
+        <li>Queue() membuat antrean baru yang kosong. Fungsi ini tidak memerlukan parameter dan mengembalikan antrean kosong</li>
+        <li>enqueue(item) menambahkan item baru ke bagian belakang antrean. Fungsi ini memerlukan item dan tidak mengembalikan apa pun</li>
+        <li>dequeue() menghapus item terdepan dari antrean. Fungsi ini tidak memerlukan parameter dan mengembalikan item tersebut. Antrean dimodifikasi</li>
+        <li>isEmpty() memeriksa apakah antrean kosong. Fungsi ini tidak memerlukan parameter dan mengembalikan nilai boolean</li>
+        <li>size() mengembalikan jumlah item dalam antrean. Fungsi ini tidak memerlukan parameter dan mengembalikan bilangan bulat</li>
+      </ul>
+      </div>
+      <div class="card">
+      <h2> Code</h2>
+      <pre>
+def createQueue():
+    q=[]
+    return (q)
+def enqueue(q,data):
+    q.insert(0,data)
+    return(q)
+def dequeue(q):
+    data=q.pop()
+    return(data)
+def isEmpty(q):
+    return (q==[])
+def size(q):
+    return (len(q))
+
+q=createQueue()
+enqueue(q,'matematika')
+enqueue(q,'struktur data')
+enqueue(q,'bahasa inggris')
+enqueue(q,'pemrograman web')
+print(q)
+temp=dequeue(q)
+print(q)
+print(temp)
+enqueue(q,dequeue(q))
+print(q)
+a=dequeue(q)
+print(a,q)
+enqueue(q,'new')
+print(q)
+      </pre>
+      </div>
+     <div class="card">
+      <h2>Output</h2>
+     <pre>
+['pemrograman web', 'bahasa inggris', 'struktur data', 'matematika']
+['pemrograman web', 'bahasa inggris', 'struktur data']
+matematika
+['struktur data', 'pemrograman web', 'bahasa inggris']
+bahasa inggris ['struktur data', 'pemrograman web']
+['new', 'struktur data', 'pemrograman web']
+     </pre>
+     </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="deque" class="materi-page">
+      <h2>Deque</h2>
+      <div class="card">
+      <h2>Pengertian Deque</h2>
+      <img src="dqasli.png">
+      <p>Dequeue juga dikenal sebagai antrian dua ujung, adalah koleksi terurut dari item yang mirip dengan antrian. Ia memiliki dua ujung, depan dan belakang, dan item-item tersebut tetap berada pada posisinya dalam koleksi.</p>
+      </div>
+
+      <div class="card">
+      <h2>Operasi Dasar</h2>
+      <ul>
+        <li>Deque() membuat deque baru yang kosong. Fungsi ini tidak memerlukan parameter dan mengembalikan deque kosong</li>
+        <li>addFront(item) menambahkan item baru ke bagian depan deque. Fungsi ini memerlukan item dan tidak mengembalikan apa pun</li>
+        <li>addRear(item) menambahkan item baru ke bagian belakang deque. Fungsi ini memerlukan item dan tidak mengembalikan apa pun</li>
+        <li>removeFront() menghapus item depan dari deque. Fungsi ini tidak memerlukan parameter dan mengembalikan item. Deque dimodifikasi</li>
+        <li>removeRear() menghapus item belakang dari deque. Fungsi ini tidak memerlukan parameter dan mengembalikan item. Deque dimodifikasi</li>
+        <li>isEmpty() memeriksa apakah deque kosong. Fungsi ini tidak memerlukan parameter dan mengembalikan nilai boolean</li>
+        <li>size() mengembalikan jumlah item dalam deque. Fungsi ini tidak memerlukan parameter dan mengembalikan bilangan bulat</li>
+      </ul>
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def ularNaga(nama, hitungan):
+    gameQueue = createQueue()
+    for namaAnak in nama:
+        enqueue(gameQueue,namaAnak)
+    print('Peserta Permainan=',gameQueue)
+    while size(gameQueue) > 1:
+        for i in range(hitungan):
+            enqueue(gameQueue,dequeue(gameQueue))
+            print('hitungan ke-',i,'=',gameQueue)
+        dequeue(gameQueue)
+        print('Peserta Permainan=',gameQueue)
+    return dequeue(gameQueue)
+ularNaga(['andi','rita','sari','anton','rafa','diana','zaki'],2)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+ Peserta Permainan= ['zaki', 'diana', 'rafa', 'anton', 'sari', 'rita', 'andi']
+hitungan ke- 0 = ['andi', 'zaki', 'diana', 'rafa', 'anton', 'sari', 'rita']
+hitungan ke- 1 = ['rita', 'andi', 'zaki', 'diana', 'rafa', 'anton', 'sari']
+Peserta Permainan= ['rita', 'andi', 'zaki', 'diana', 'rafa', 'anton']
+hitungan ke- 0 = ['anton', 'rita', 'andi', 'zaki', 'diana', 'rafa']
+hitungan ke- 1 = ['rafa', 'anton', 'rita', 'andi', 'zaki', 'diana']
+Peserta Permainan= ['rafa', 'anton', 'rita', 'andi', 'zaki']
+hitungan ke- 0 = ['zaki', 'rafa', 'anton', 'rita', 'andi']
+hitungan ke- 1 = ['andi', 'zaki', 'rafa', 'anton', 'rita']
+Peserta Permainan= ['andi', 'zaki', 'rafa', 'anton']
+hitungan ke- 0 = ['anton', 'andi', 'zaki', 'rafa']
+hitungan ke- 1 = ['rafa', 'anton', 'andi', 'zaki']
+Peserta Permainan= ['rafa', 'anton', 'andi']
+hitungan ke- 0 = ['andi', 'rafa', 'anton']
+hitungan ke- 1 = ['anton', 'andi', 'rafa']
+Peserta Permainan= ['anton', 'andi']
+hitungan ke- 0 = ['andi', 'anton']
+hitungan ke- 1 = ['anton', 'andi']
+Peserta Permainan= ['anton']
+'anton'       
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="infix" class="materi-page">
+      <h2>Infix ke Postfix</h2>
+      <div class="card">
+      <h2>Pengetian Infix</h2>
+      <p>Eksperssi aritmatik yang sering ditemui adalah operasi aritmatik infix. Pada operasi aritmatik infix ini, operator (+,-,*,/, dll) berada diantara dua buah operand (bilangan). Ekspressi aritmatik ini dapat dengan mudah diselesaikan ketika tidak ada ambiguitas.Akan tetapi, ekspressi aritmatik ini akan sulit diselesaikan jika terjadi ambiguitas. Tanda '( )' tidaklah diperlukan pada ekspressi aritmatik prefix dan postfix. Pada ekspressi aritmatik prefix, operator mendahului operand, sedangkankan ekspressi aritmatik postfix, operator ditulis setelah operand</p>
+      </div>
+      <div class="card">
+      <h2>Algoritma konversi Infix ke Postfix </h2>
+      <img src="ip.png">
+        <ul>
+          <li>Buat struktur data stack untuk menampung operator</li>
+          <li>Baca ekspressi aritmatik dari kiri ke kanan tiap token : jika token yang dibaca adalah operand maka masukkan operand tersebut ke dalam output string, jika token yang dibaca adalah kurung buka maka push kurung buka tersebut ke dalam stack, jika token yang dibaca adalah kurang tutup maka pop stack semua token sampai ditemukan kurung buka, jika token yang dibaca adalah operator maka : ^pop operator-operator yang memiliki precedence lebih tinggi atau sama dan masukkan operator tersebut ke dalam output string ^push token operator ke dalam stack</li>
+          <li>Jika masih terdapat operator pada stack, maka pop operator yang tersisa dan letakkan pada output string</li>
+        </ul>
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def prec(c):
+    if c == '^':
+        return 3
+    elif c == '/' or c == '*':
+        return 2
+    elif c == '+' or c == '-':
+        return 1
+    else:
+        return -1
+
+def isRightAssociative(c):
+    return c == '^'
+
+def infixToPostfix(s):
+    st = []
+    res = []
+
+    for c in s:
+        if ('a' <= c <= 'z') or ('A' <= c <= 'Z') or ('0' <= c <= '9'):
+            res.append(c)
+
+        elif c == '(':
+            st.append('(')
+
+        elif c == ')':
+            while st and st[-1] != '(':
+                res.append(st.pop())
+            st.pop()
+
+        else:
+            while st and st[-1] != '(' and \
+                (prec(st[-1]) > prec(c) or (prec(st[-1]) == prec(c) \
+                                    and not isRightAssociative(c))):
+                res.append(st.pop())
+            st.append(c)
+
+    while st:
+        res.append(st.pop())
+
+    return ''.join(res)
+
+if __name__ == '__main__':
+    exp = "a*(b+c)/d"
+    print(infixToPostfix(exp))
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+abc+*d/  
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="prefix" class="materi-page">
+      <h2>Infix ke Prefix</h2>
+      <div class="card">
+      <h2>Algoritma konversi Infix ke Postfix </h2>
+      <img src="ir.png">
+        <ul>
+          <li>Pertama, kita membalikkan ekspresi infiks karena prefiks dievaluasi dari kanan ke kiri (kebalikan dari postfiks)</li>
+          <li>Saat membalikkan, kita menukar '(' dengan ')' untuk mempertahankan pengelompokan subekspresi yang benar</li>
+          <li>Sekarang, kita mengubah ekspresi yang telah dimodifikasi ini menjadi postfix menggunakan metode berbasis tumpukan standar</li>
+          <li>Terakhir, kita membalikkan ekspresi postfix yang dihasilkan. Ini memberikan bentuk prefix yang benar. Catatan: Awalan = kebalikan( akhiran( kebalikan(infiks) ) )</li>
+        </ul>
+        </div>
+
+        <div class="card">
+        <h2>Code</h2>
+      <pre>
+
+def precedence(c):
+    if c == '^':
+        return 3
+    elif c in ('*', '/'):
+        return 2
+    elif c in ('+', '-'):
+        return 1
+    else:
+        return -1
+
+def isRightAssociative(c):
+    return c == '^'
+
+def isOperator(c):
+    return c in "+-*/^"
+
+def infixToPrefix(s):
+    st = []
+    result = []
+
+    for c in reversed(s):
+        if c.isalnum():
+            result.append(c)
+        elif c == ')':
+            st.append(c)
+        elif c == '(':
+            while st and st[-1] != ')':
+                result.append(st.pop())
+            if st:
+                st.pop() 
+        elif isOperator(c):
+            while (st and isOperator(st[-1]) and
+                  (precedence(st[-1]) > precedence(c) or
+                  (precedence(st[-1]) == precedence(c) and isRightAssociative(c)))):
+                result.append(st.pop())
+            st.append(c)
+
+    while st:
+        result.append(st.pop())
+
+    return ''.join(reversed(result))
+
+if __name__ == "__main__":
+    s = "a*(b+c)/d"
+    print(infixToPrefix(s))
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+/*a+bcd    
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="postfix" class="materi-page">
+      <h2>Prefix ke Postfix</h2>
+        
+      <div class="card">
+      <h2>Algoritma konversi Prefix ke Infix </h2>
+      <img src="pi.png">
+        <ul>
+          <li>Bacalah ekspresi Awalan secara terbalik (dari kanan ke kiri)</li>
+          <li>Jika simbol tersebut merupakan operan, maka masukkan ke dalam Stack</li>
+          <li>Jika simbol tersebut adalah operator, maka keluarkan dua operand dari Stack. Buat string dengan menggabungkan kedua operand dan operator di antaranya. string = (operand1 + operator + operand2) Dan masukkan kembali string hasil tersebut ke Stac</li>
+          <li>Ulangi langkah-langkah di atas hingga akhir ekspresi Awalan.</li>
+          <li>Pada akhirnya, tumpukan hanya akan berisi 1 string, yaitu string hasil</li>
+        </ul>
+      </div>
+        
+      <div class="card">
+        <h2>Code</h2>
+      <pre>
+
+def prefixToInfix(prefix):
+    stack = []
+    i = len(prefix) - 1
+    while i >= 0:
+        if not isOperator(prefix[i]):
+            
+            stack.append(prefix[i])
+            i -= 1
+        else:
+          
+            str = "(" + stack.pop() + prefix[i] + stack.pop() + ")"
+            stack.append(str)
+            i -= 1
+    
+    return stack.pop()
+
+def isOperator(c):
+    if c == "*" or c == "+" or c == "-" or c == "/" or c == "^" or c == "(" or c == ")":
+        return True
+    else:
+        return False
+
+if __name__=="__main__":
+    str = "*-A/BC-/AKL"
+    print(prefixToInfix(str))
+
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>Output</h2>
+      <pre>
+((A-(B/C))*((A/K)-L))
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="bubble" class="materi-page">
+      <h2>Bubble Sort</h2>
+      <div class="card">
+      <h2>Pengertian Bubble sort</h2>
+      <p>Algoritma pengurutan yang pertama adalah Bubble Sort. Algoritma ini dikenal sebagai algoritma pengurutan yang membutuhkan waktu paling lama, hanya saja algoritma ini adalah algoritma pengurutan yang paling sederhana.</p>
+      </div>
+
+      <div class="card">
+      <h2>Cara Bubble Sort mengurutkan data</h2>
+      <ul>
+        <li>Data dibaca mulai dari paling kiri atau mulai dari indeks ke 0 (phyton) dari suatu list data</li>
+        <li>Bandingkan antara dua buah data yang saling berdekatan (antara data ke i dan i+1), tukar posisi jika data ke-i lebih besar dibandingkan data ke-i+1 (pengurutan secara ascending)</li>
+        <li>Pindah satu posisi</li>
+        <li>Lakukan perbandingan seperti langkah ke-2 dan pindah satu posisi kembali seperti langkah ke-3. Lakukan terus menerus sampai indeks data terakhir</li>
+        <li>Setelah langkah ke-4 dilakukan, maka data yang berada di posisi paling kanan (indeks ke-N) adalah data terbesar </li>
+        <li>Ulangi lagi langkah 1-4 dimulai dari indeks data ke 0 sampai dengan indeks ke N-1, N-2, ..., 0</li>
+      </ul>
+      <p>Setiap iterasi berakhir, data yang terletak di posisi paling kanan adalah data yang paling besar, oleh karena itu algoritma ini disebut dengan 'bubble' karena data terbesar disetiap iterasi berakhir bergerak keatas seperti halnya gelembung. Berikut ilustrasi algoritma bubble sort pada tiap iterasi.</p>
+      </div>
+
+      <div class="card">
+        <h2>Ilustrasi Bubble Sort</h2>
+        <p>Misalkan terdapat data [7, 2.5, 5. 10, 1].</p>
+        <img src="b1.png">
+        <p>Iterasi Kertama, bertujuan untuk memindahkan data terbesar, yaitu 10, ke posisi terakhir atau paling kanan dari list (karena proses pengurutan secara ascending (dari kecil-ke besar).</p>
+        <img src="b2.png">
+        <p>Iterasi Kedua, bertujuan untuk memindahkan data terbesar kedua, yaitu 7, agar menempati posisi tepat sebelum data 10.</p>
+        <img src="b3.png">
+        <p>Iterasi Ketiga, bertujuan untuk memindahkan data terbesar ketiga, yaitu 5, untuk menempati posisi tepat sebelum data 7.</p>
+        <img src="b4.png">
+        <p>Proses ini dilakukan terus menerus sampai tidak ada data lagi yang akan dibandingkan. Data dalam keadaan terurut.</p>
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def bubbleSort(listData):
+    print('Data yang akan diurutkan : ', listData)
+    count=0
+    for outIter in range(len(listData)-1,-1,-1):
+        print('outIter=',outIter)
+        count=count+1
+        print ('Iterasi ke-', count,':')
+        for i in range(outIter):
+            if listData[i]>listData[i+1]:
+                temp=listData[i]
+                listData[i]=listData[i+1]
+                listData[i+1]=temp
+            #listData[i],listData[i+1]=listData[i+1],listData[i]
+            print(outIter,'=',listData)
+    print('Data urut-',listData)
+a=[12,0,5,1,11,20,4,2]
+bubbleSort(a)
+b=[12,11,5,1,0]
+print('--')
+bubbleSort(b)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+Data yang akan diurutkan :  [12, 0, 5, 1, 11, 20, 4, 2]
+outIter= 7
+Iterasi ke- 1 :
+7 = [0, 12, 5, 1, 11, 20, 4, 2]
+7 = [0, 5, 12, 1, 11, 20, 4, 2]
+7 = [0, 5, 1, 12, 11, 20, 4, 2]
+7 = [0, 5, 1, 11, 12, 20, 4, 2]
+7 = [0, 5, 1, 11, 12, 20, 4, 2]
+7 = [0, 5, 1, 11, 12, 4, 20, 2]
+7 = [0, 5, 1, 11, 12, 4, 2, 20]
+outIter= 6
+Iterasi ke- 2 :
+6 = [0, 5, 1, 11, 12, 4, 2, 20]
+6 = [0, 1, 5, 11, 12, 4, 2, 20]
+6 = [0, 1, 5, 11, 12, 4, 2, 20]
+6 = [0, 1, 5, 11, 12, 4, 2, 20]
+6 = [0, 1, 5, 11, 4, 12, 2, 20]
+6 = [0, 1, 5, 11, 4, 2, 12, 20]
+outIter= 5
+Iterasi ke- 3 :
+5 = [0, 1, 5, 11, 4, 2, 12, 20]
+5 = [0, 1, 5, 11, 4, 2, 12, 20]
+5 = [0, 1, 5, 11, 4, 2, 12, 20]
+5 = [0, 1, 5, 4, 11, 2, 12, 20]
+5 = [0, 1, 5, 4, 2, 11, 12, 20]
+outIter= 4
+Iterasi ke- 4 :
+4 = [0, 1, 5, 4, 2, 11, 12, 20]
+4 = [0, 1, 5, 4, 2, 11, 12, 20]
+4 = [0, 1, 4, 5, 2, 11, 12, 20]
+4 = [0, 1, 4, 2, 5, 11, 12, 20]
+outIter= 3
+Iterasi ke- 5 :
+3 = [0, 1, 4, 2, 5, 11, 12, 20]
+3 = [0, 1, 4, 2, 5, 11, 12, 20]
+3 = [0, 1, 2, 4, 5, 11, 12, 20]
+outIter= 2
+Iterasi ke- 6 :
+2 = [0, 1, 2, 4, 5, 11, 12, 20]
+2 = [0, 1, 2, 4, 5, 11, 12, 20]
+outIter= 1
+Iterasi ke- 7 :
+1 = [0, 1, 2, 4, 5, 11, 12, 20]
+outIter= 0
+Iterasi ke- 8 :
+Data urut- [0, 1, 2, 4, 5, 11, 12, 20]
+--
+Data yang akan diurutkan :  [12, 11, 5, 1, 0]
+outIter= 4
+Iterasi ke- 1 :
+4 = [11, 12, 5, 1, 0]
+4 = [11, 5, 12, 1, 0]
+4 = [11, 5, 1, 12, 0]
+4 = [11, 5, 1, 0, 12]
+outIter= 3
+Iterasi ke- 2 :
+3 = [5, 11, 1, 0, 12]
+3 = [5, 1, 11, 0, 12]
+3 = [5, 1, 0, 11, 12]
+outIter= 2
+Iterasi ke- 3 :
+2 = [1, 5, 0, 11, 12]
+2 = [1, 0, 5, 11, 12]
+outIter= 1
+Iterasi ke- 4 :
+1 = [0, 1, 5, 11, 12]
+outIter= 0
+Iterasi ke- 5 :
+Data urut- [0, 1, 5, 11, 12]     
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="selection" class="materi-page">
+      <h2>Selection Sort</h2>
+
+      <div class="card">
+      <h2>Pengertian Selection Sort</h2>
+      <p>Algoritma selection sort memiliki waktu komputasi yang lebih cepat dibandingkan dengan algoritma dubble sort. Hal ini dikarenakan terjadi reduksi waktu pada saat proses pertukaran data. Jika algoritma bubble sort, pada setiap iterasi,setiap dua data yang berdekatan akan dibandingkan, dan akan dilakukan pertukaran data jika syarat memenuhi. Maka pada algoritma selection sort tidak akan melakukan dua proses ini (perbandingan dan pertukaran) pada satu waktu, akan tetapi, pada algoritma selection sort, akan dicari data yang memenuhi syarat terlebih dahulu (perbandingan data), kemudian data yang terpilih ini ini akan diletakkan pada indeks data yang tepat. Oleh karena itu algoritma ini dinamakan selection (pemilihan data).</p>
+      </div>
+      <div class="card">
+      <h2>Algoritma Selection Sort</h2>
+      <ul>
+        <li>Algoritma ini dimulai dari indeks awal sampai dengan indeks akhir data</li>
+        <li>Cari data dengan nilai paling minimal (dari indeks awal sampai dengan indeks akhir) melalui proses perbandingan</li>
+        <li>Letakkan data minimal ini di indeks awal</li>
+        <li>Ulangi lagi proses pencarian data paling minimal (dari indeks awal+1 sampai dengan indeks akhir, karena indeks awal sudah terisi data yang tepat)</li>
+        <li>Letakkan data ini pada indeks awal+1</li>
+        <li>Ulangi lagi proses pencarian data paling minimal (dari indeks awal+2 sampai dengan akhir) dan letakkan data ini pada indeks awal+2, dst</li>
+      </ul>
+      </div>
+
+      <div class="card">
+        <h2>Contoh Algoritma Selection Sort</h2>
+        <p>Misalkan terdapat suatu data, yaitu [7, 2.5, 5, 10, 1]. Maka proses pengurutan secara ascending (dari nilai kecil sampai dengna nilai besar) dengan menggunakan algoritma Selection Sort adalah sebagai berikut :</p>
+        <img src="s1.png">
+        <p>Iterasi Pertama. Pada iterasi pertama ini, data yang memiliki nilai paling kecil, akan menempati posisi dengan indeks paling awal. Untuk mencari data dengan nilai paling kecil ini, dilakukan perbandingan sebagai berikut:</p>
+        <p>1. antara indeks ke-0 dengan ke-1, sehingga nilai terkecil saat ini adalah 2.5</p>
+        <p>2. antara indeks ke-1 dengan ke-2, nilai terkecil tetaplah 2.5</p>
+        <p>3. indeks ke-2 dengan ke-3, nilai terkecil tetaplah 2.5</p>
+        <p>4. antara indeks ke-3 dengan ke-4, didapatkan nilai terkecil adalah 1. Pada saat pencarian nilai terkecil ini tidak dilakukan proses pertukaran posisi (berbeda dengan a;goritma bubble sort). Setelah didapatkan nilai terkecil, maka nilai 1 ini akan ditukar dengan data pada posisi dengan indeks ke-0, sehingga setelah iterasi pertama berakhir, data 1, akan menempati indeks ke-0.</p>
+        <img src="s2.png">
+        <p>Pada iterasi kedua ini, data yang memiliki nilai paling kecil kedua, akan menempati posisi dengan indeks setelah data paling kecil, yaitu indeks ke-1. Untuk mencari data dengan nilai paling kecil kedua ini, dilakukan perbandingan, hanya saja data pada indeks ke-0 tidak perlu dibandingkan lagi, karena data pada indeks ke-0 sudah berisi data yang tepat. Perbandingan yang dilakukan untuk mencari nilai minimal kedua adalah sebagai berikut:</p>
+        <p>1. antara indeks ke-1 dengan ke-2, nilai terkecil tetaplah 2.5</p>
+        <p>2. antara indeks ke-2 dengan ke-3, nilai terkecil tetaplah 2.5</p>
+        <p>3. antara indeks ke-3 dengan ke-4, didapatkan nilai terkecil adalah 2.5 Setelah didapatkan nilai minimal, yaitu 2.5, maka nilai ini akan ditukar dengan data pada posisi dengan indeks ke-1, sehingga setelah iterasi kedua berakhir, data 2.5, akan menempati indeks ke-1.</p>
+        <img src="s3.png">
+        <p>Iterasi ketiga bertujuan untuk menempatkan data minimal yang ketiga pada posisi yang tepat, yaitu indeks ke-2. Untuk mencari data minimal ketiga ini, dilakukan perbandingan, hanya saja data pada indeks ke-0 dan ke-1 tidak perlu dibandingkan lagi, karena data pada indeks ke-0 dan ke-1, sudah berisi data yang tepat. Perbandingan yang dilakukan untuk mencari nilai minimal kedua adalah sebagai berikut:</p>
+        <p>1. antara indeks ke-2 dengan ke-3, nilai terkecil adalah 5</p>
+        <p>2. antara indeks ke-3 dengan ke-4, didapatkan nilai terkecil adalah 5 Setelah didapatkan nilai minimal, yaitu 5, maka nilai ini akan ditukar dengan data pada posisi dengan indeks ke-2, sehingga setelah iterasi kedua berakhir, data 5, akan menempati indeks ke-2.</p>
+        <img src="s4.png">
+        <p>Proses ini dilakukan secara terus menerus sampai proses pengecekan dilakukan pada data terakhir, sehingga akhir dari algoritma selection sort ini, data sudah dalam keadaan terurut</p>
+      
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def selectionSort(listData):
+    print('Algoritma Selection Sort konvensional')
+    print('Data Awal=',listData)
+    for outIter in range(len(listData)-1):
+        minIndex=outIter
+        for i in range(outIter+1,len(listData)):
+            if listData[i] < listData[minIndex]:
+                minIndex=i
+        temp=listData[outIter]
+        listData[outIter]=listData[minIndex]
+        listData[minIndex]=temp
+        print('Iterasi ke-',outIter+1,':',listData)
+    print('Data Urut=',listData)
+a=[10,2,5,8,1,20,7,12,4]
+selectionSort(a)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+Algoritma Selection Sort konvensional
+Data Awal= [10, 2, 5, 8, 1, 20, 7, 12, 4]
+Iterasi ke- 1 : [1, 2, 5, 8, 10, 20, 7, 12, 4]
+Iterasi ke- 2 : [1, 2, 5, 8, 10, 20, 7, 12, 4]
+Iterasi ke- 3 : [1, 2, 4, 8, 10, 20, 7, 12, 5]
+Iterasi ke- 4 : [1, 2, 4, 5, 10, 20, 7, 12, 8]
+Iterasi ke- 5 : [1, 2, 4, 5, 7, 20, 10, 12, 8]
+Iterasi ke- 6 : [1, 2, 4, 5, 7, 8, 10, 12, 20]
+Iterasi ke- 7 : [1, 2, 4, 5, 7, 8, 10, 12, 20]
+Iterasi ke- 8 : [1, 2, 4, 5, 7, 8, 10, 12, 20]
+Data Urut= [1, 2, 4, 5, 7, 8, 10, 12, 20]      
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="insertion" class="materi-page">
+      <h2>Insertion Sort</h2>
+
+      <div class="card">
+      <h2>Pengertian Insertion Sort</h2>
+      <p>Pada algoritma insertion sort, diasumsikan bahwa sebagian data sudah dalam keadaan terurut (pada posisi sebelah kiri dari data list), sehingga data berikutnya akan dibandingkan dengan data yang sudah dalam keadaan terurut ini, dan disisipkan (insertion) pada bagian data yang sudah terurut tersebut. Dengan konsep seperti ini, posisi sebelah kiri dari list data (sebelum ada data baru yang akan disisipkan), selalu dalam keadaan terurut.</p>
+      </div>
+
+      <div class="card">
+      <h2>Algoritma Insertion sort</h2>
+      <ul>
+        <li>Asumsi bahwa data ke-1 sampai dengan (n/2) sudah dalam keadaan terurut</li>
+        <li>Sisipkan data ke (n/2)+1 atau key ke dalam bagian data yang sudah dalam keadaan terurut, dengan cara:</li>
+            <li>lakukan perbandingan data antara key dengan data pada indeks sebelumnya, jika key bernilai lebih kecil, maka lakukan pergeseran posisi data</li>
+            <li>lakukan terus perbandingan data key ini dengan data pada indeks sebelumnya, sampai data key tidak lebih kecil lagi atau atau sampai dengan data pada posisi pertama</li>
+      </ul>
+      </div>
+      
+      <div class="card">
+        <h2>Contoh Ilustrasi Insertion Sort</h2>
+        <p>Berikut ilustrasi insertion sort (ascending). Misalkan terdapat data yang memiliki nilai [7, 2.5, 5, 10, 1].</p>
+        <img src="in1.png">
+        <p>Pada iterasi pertama, diasumsikan indeks ke-0, adalah data yang sudah dalam keadaan terurut. Data yang digunakan sebagai key, adalah data indeks ke-1. Langkah berikutnya adalah menyisipkan key pada kumpulan data terurut sebelumnya, sehingga data saat ini menjadi [2.5, 7, 5, 10, 1]. Akhir dari iterasi pertama adalah, data pada indeks ke-0 dan indeks ke-1, sudah dalam keadaan terurut.</p>
+        <img src="i2.png">
+        <p>Pada iterasi kedua menjadikan data pada indeks ke-2, yaitu 5, menjadi key. Sehingga pada iterasi kedua ini, berusaha menyispikan key pada kumpulan data terurut sebelumnya, yaitu [2.5, 7], dengan cara membandingkan satu persatu. Karena nilai key lebih kecil dari 7, dan lebih besar dari 2.5, maka key disisipkan diantara kedua nilai tersebut, sehingga data setelah iterasi kedua, menjadi [2.5, 5, 7, 10, 1]. Dapat dilihat bahwa data indeks ke-0, sampai dengan indeks ke-2, sudah dalam keadaan terurut.</p>
+        <img src="i3.png">
+        <p>Key pada iterasi ketiga adalah data pada indeks ke-3, yaitu 10. Tujuan akhir dari iterasi ketiga adalah mencari lokasi yang tepat untuk data 10 diantara data yang sudah urut sebelumnya, yaitu [2.5, 5, 7]. Karena perbandingan pertama yang dilakukan adalah dengan data 7, dan 10 > 7, maka data 10 berada pada tempat yang sama.</p>
+        <img src="i4.png">
+        <p>Key untuk iterasi keempat adalah data pada indeks ke-4, yaitu 1. Pada iterasi keempat ini bertujuan untuk menyisipkan data 1 pada data yang sudah dalam keaadan urut sebelumnya, yaitu [2.5, 5, 7, 10]. Perbandingan dilakukan sebanyak empat kali untuk mencari posisi yang tepat untuk data 1 ini. Sehingga data 1 harus disisipkan.</p>
+        <img src="i5.png">
+        <p>Akhir dari iterasi keempat ini adalah data sudah dalam keaadan terurut.</p>
+      </div>
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def insertionSort(listData):
+
+    for outIter in range(1,len(listData)):
+        print(listData)
+        key=listData[outIter]
+        ind=outIter
+        while (ind>0 and listData[ind-1]>key):
+            listData[ind]=listData[ind-1]
+            ind=ind-1
+            print('inner=',listData)
+        listData[ind]=key
+    print('sortedData=',listData)
+b=[5, 4, 3, 2, 1]
+insertionSort(b)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+[5, 4, 3, 2, 1]
+inner= [5, 5, 3, 2, 1]
+[4, 5, 3, 2, 1]
+inner= [4, 5, 5, 2, 1]
+inner= [4, 4, 5, 2, 1]
+[3, 4, 5, 2, 1]
+inner= [3, 4, 5, 5, 1]
+inner= [3, 4, 4, 5, 1]
+inner= [3, 3, 4, 5, 1]
+[2, 3, 4, 5, 1]
+inner= [2, 3, 4, 5, 5]
+inner= [2, 3, 4, 4, 5]
+inner= [2, 3, 3, 4, 5]
+inner= [2, 2, 3, 4, 5]
+sortedData= [1, 2, 3, 4, 5]
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="rekursif" class="materi-page">
+      <h2>Rekursif</h2>
+
+      <div class="card">
+      <h2>Pengertian Rekursif</h2>
+      <img src="r.jpg">
+      <p>Rekursif merupakan suatu teknik pemrograman yang memecah permasalahan menjadi permasalahan dengan ukuran yang lebih kecil dan lebih kecil lagi, sehingga permasalahan dengan ukuran kecil tersebut dapat dengan mudah dipecahkan. Teknik ini dapat dilakukan dengan cara memanggil fungsi itu sendiri.</p>
+      </div>
+
+      <div class="card">
+      <h2>Ciri-ciri Rekursif</h2>
+      <ul>
+        <li>Fungsi memanggil dirinya sendiri</li>
+        <li>Memiliki kondisi berhenti (base case)</li>
+        <li>Digunakan untuk masalah yang berulang</li>
+        <li>Penyelesaian dilakukan secara bertahap</li>
+      </ul>
+      </div>
+
+      <div class="card">
+      <h2>kelebihan</h2>
+      <ul>
+        <li>Kode lebih singkat dan rapi</li>
+        <li>Mudah digunakan pada masalah kompleks</li>
+        <li>Cocok untuk tree dan graph</li>
+        <li>Mempermudah pembagian masalah</li>
+      </ul>
+      </div>
+
+      <div class="card">
+      <h2>Kekurangan</h2>
+      <ul>
+        <li>Memori lebih banyak</li>
+        <li>Bisa menyebabkan stack overflow</li>
+        <li>Kadang lebih lambat dibanding iterasi</li>
+        <li>Sulit dipahami pemula</li>
+     </ul>
+     </div>
+      
+      <div class="card">
+      <h2>Penggunaan Rekursif</h2>
+      <ul>
+        <li>Faktorial</li>
+        <li>Fibonacci</li>
+        <li>Tower of Hanoi</li>
+        <li>Traversal Tree</li>
+        <li>Binary Search</li>
+        <li>Sorting Rekursif</li>
+      </ul>
+      </div>
+
+      <div class="card">
+      <h2>Struktur Dasar</h2>
+      <pre>
+def rekursif():
+    if kondisi_berhenti:
+        return
+    else:
+        rekursif()
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def faktorial(n):
+
+    if n == 1:
+        return 1
+
+    else:
+        return n * faktorial(n - 1)
+
+print(faktorial(5))   
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+120
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>Inplementasi Rekursif</h2>
+        <p>Triangular Numbers</p>
+        <img src="tr.png">
+        <pre>
+def triangularNumbers2(n):
+  if n==1:
+    return(1)
+  else:
+    return (n + triangularNumbrs2(n-1))      
+        </pre>
+
+        <p>konvensi Bilangan</p>
+        <pre>
+def konversiDesimal(bilangan,base):
+  charBilangan='0123456789ABCDEF'
+  if bilangan < base:
+    return(charBilangan[bilangan])
+  else:
+    temp=bilangan//base
+    ind=bilangan % base
+    print(type(temp),temp,type(ind),ind)
+    return(konversiDesimal(temp,base)+charBilangan[ind])         
+        </pre>
+
+        <p>Towers of Hanoi</p>
+        <img src="tw.png">
+        <pre>
+def towers(n,awal,bantuan,tujuan):
+  if n==1:
+    print("Piringan - 1 dari-", awal,"ke-",tujuan)
+  else:
+    towers(n-1,awal,tujuan,bantuan)
+    print("Piringan -",n, "dari-",awal,"ke-", tujuan)
+    towers(n-1,bantuan,awal,tujuan)
+        </pre>
+      </div>
+
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="sequential" class="materi-page">
+      <h2>Sequential Search</h2>
+
+      <div class="card">
+      <h2>Pengertian Sequential Search</h2>
+      <img src="sqr.png">
+      <p>Sequential Search merupakan teknik pencarian data dengan cara membandingkan data yang dicari dengan seluruh data yang terdapat pada kumpulan data secara satu persatu, mulai dari data pertama sampai dengan data terakhir.</p>
+      <p>Pada unordered list sequential search, data berada pada keadaan acak, tidak terurut, sehingga pencarian harus dilakukan mulai dari indeks awal sampai indeks terakhir dari data, atau pencarian berhenti ketika data sudah ditemukan</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def seqSearch(listData, data):
+    ind = 0
+    found = False
+    while ind < len(listData) and not found:
+        if listData[ind] == data:
+            found = True
+        else:
+            ind = ind+1
+    return found
+a=[12,5,9,8,1,10,26]
+seqSearch(a,1)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+True
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>unordered</h2>
+        <p>Pada unordered list sequential search, data berada pada keadaan acak, tidak terurut, sehingga pencarian harus dilakukan mulai dari indeks awal sampai indeks terakhir dari data, atau pencarian berhenti ketika data sudah ditemukan</p>
+        <pre>
+def seqSearch(listData, data):
+  ind = 0
+  found = False
+  while ind < len(listData) and not found:
+    if listData[ind] == data:
+      found = True
+    else:
+      ind = ind+1
+  return found        
+        </pre>
+      </div>
+      <div class="card">
+        <h2>Ordered</h2>
+      <img src="o.png">
+      <p>Pada ordered list sequential search, data sudah dalam keadaan terurut, hal ini tentunya dapat mengurangi waktu komputasi pencarian.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def orderedSeqSearch(listData, data):
+    ind = 0
+    found = False
+    stop = False
+    position=[]
+    while ind < len(listData) and not found and not stop:
+        if listData[ind] == data:
+            found = True
+            position.append(ind)
+        else:
+            if listData[ind] > data:
+                stop = True
+            else:
+                ind = ind+1
+    if found:
+        return ind
+    else:
+        return ('Data tidak ada')
+a=[1,1,5,5,5,8,9,10,12,26]
+ind=orderedSeqSearch(a,5)
+print(ind)    
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="binary" class="materi-page">
+      <h2>Binary Search</h2>
+
+      <div class="card">
+      <h2>Pengertian Binary Search</h2>
+      <img src="br.png">
+      <p>Binary search pencarian tidak dilakukan satu persatu, melainkan memanfaatkan kelebihan pencarian di data yang sudah terurut. Pada binary search, pencarian dilakukan pertama kali di indeks list yang berada ditengah. Jika data yang dicari sama dengan data pada indeks tersebut, maka pencarian berakhir. Akan tetapi jika data yang dicari lebih besar dari data yang berada di indeks tengah tersebuh, maka dilakukan pencarian lagi. Hanya saja pencarian tidak dilakukan pada seluruh data, hanya data yang berada indeks-indeks setelah indeks tengah tadi, karena data sebelum indeks tengah, pasti lebih kecil nilainya, sehingga tidak perlu dilakukan pencarian lagi. Proses ini dilakukan secara terus menerus sampai data ketemu atau tidak ada lagi data yang dapat dicari di dalam list. Oleh karena itu, binary search tidak perlu mencari di semua data pada list, sehingga waktu komputasi yang dibutuhkan lebih cepat dibandingkan dengan pencarian sequential search.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+data = [5, 10, 15, 20, 25, 30, 35]
+
+cari = 25
+
+low = 0
+high = len(data) - 1
+
+ditemukan = False
+
+while low <= high:
+
+    mid = (low + high) // 2
+
+    if data[mid] == cari:
+        ditemukan = True
+        print("Data ditemukan di index", mid)
+        break
+
+    elif data[mid] < cari:
+        low = mid + 1
+
+    else:
+        high = mid - 1
+
+if ditemukan == False:
+    print("Data tidak ditemukan")
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+Data ditemukan di index 4
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="hashing" class="materi-page">
+      <h2>Hashing</h2>
+
+      <div class="card">
+      <h2>Pengertian Hashing</h2>
+      <img src="h.png">
+      <p>Pencarian akan lebih cepat lagi jika semua data pada list terletak tepat berada ditempatnya masing-masing, sehingga pencarian dilakukan hanya dengan satu kali proses perbandingan saja. Algoritma ini dikenal dengan nama Hashing.</p>
+      <p>Istilah dalam algoritma Hashing</p>
+      <ul>
+        <li>Hash Table, yaitu sebuah tempat penyimpanan data, yang dibuat sedemikian rupa, sehingga dapat memudahkan pencarian. Tipe data list di python dapat digunakan untuk merepresentasikan hash table</li>
+        <li>Slot, yaitu posisi (indeks) yang terdapat pada hash table sebagai tempat penyimpanan setiap data. Karena slot berfungsi seperti halnya indeks, maka nilai slot adalah nilai integer mulai dari nol sampai dengan ukurang dari hash table, misalkan slot 0, slot 1, slot 2, .... , slot . Contoh hash table dan slot yang masih kosong</li>
+      </ul>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+size = 10
+
+hash_table = [None] * size
+
+def hash_function(key):
+    return key % size
+
+data = 25
+
+index = hash_function(data)
+
+hash_table[index] = data
+
+print(hash_table)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+[None, None, None, None, None, 25, None, None, None, None]      
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>Penanganan Collusion</h2>
+        <p>Penangan collusion ini dapat dilakukan dengan cara mencari kembali di dalam hash table slot yang kosong untuk data yang menyebabkan terjadinya collusion. Penanganan ini dikenal dengan konsep open addressing, yaitu pencarian slot kosong yang siap ditempati oleh data baru.</p>
+      </div>
+      <div class="card">
+        <h2>Code collusion linier probing</h2>
+        <pre>
+def linearProbing(ind,hashTable,data):
+  count=ind
+  found=False
+  while (count!=ind-1) and not(found):
+    if hashTable[count]=='none':
+      found=True
+      hashTable[count]=data
+    else:
+      count=count+1
+      if count==len(hashTable)-1:
+        count=0
+  return(hashTable)
+
+def putData3(a,hashTable,functionName):
+  for i in range(len(a)):
+    if functionName=='reminder':
+     ind=remainderFunction(a[i],len(hashTable))
+    elif functionName=='midSq':
+      ind=midSqFunction(a[i],len(hashTable))
+
+    if hashTable[ind]=='none':
+      hashTable[ind]=a[i]
+    else:
+      hashTable=linearProbing(ind,hashTable,a[i])
+
+  return(hashTable)
+        </pre>
+      </div>
+
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="merge" class="materi-page">
+      <h2>Merge Sort</h2>
+
+      <div class="card">
+      <h2>Marge Sort</h2>
+      <img src="mg.png">
+      <p>Merge Sort menggunakan metode divide and conquer dengan membagi array lalu menggabungkannya kembali.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def merge_sort(a_list):
+    print("Splitting ", a_list)
+    if len(a_list) > 1:
+        mid = len(a_list) // 2
+        left_half = a_list[:mid]
+        right_half = a_list[mid:]
+        merge_sort(left_half)
+        merge_sort(right_half)
+        i = 0 
+        j = 0 
+        k = 0 
+        while i < len(left_half) and j < len(right_half):
+            if left_half[i] < right_half[j]:
+                a_list[k] = left_half[i]
+                i = i + 1
+            else:
+                a_list[k] = right_half[j]
+                j = j + 1
+            k = k + 1
+        while i < len(left_half):
+            a_list[k] = left_half[i]
+            i = i + 1
+            k = k + 1
+        while j < len(right_half):
+            a_list[k] = right_half[j]
+            j = j + 1
+            k = k + 1
+    print("Merging ", a_list)
+a = [38,12,65,22,78,25,83,21,90]
+merge_sort(a)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Ouput</h2>
+      <pre>
+Splitting [38, 12, 65, 22, 78, 25, 83, 21, 90]
+Splitting [38, 12, 65, 22]
+Splitting [38, 12]
+Splitting [38]
+Merging [38]
+Splitting [12]
+Merging [12]
+Merging [12, 38]
+Splitting [65, 22]
+Splitting [65]
+Merging [65]
+Splitting [22]
+Merging [22]
+Merging [22, 65]
+Merging [12, 22, 38, 65]
+Splitting [78, 25, 83, 21, 90]
+Splitting [78, 25]
+Splitting [78]
+Merging [78]
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="quick" class="materi-page">
+      <h2>Quick Sort</h2>
+
+      <div class="card">
+      <h2>Pengertian Quick Sort</h2>
+      <img src="q.png">
+      <p>Algoritma sorting berikutnya adalah Quick Sort. Tahapan pengurutan algoritma ini sama halnya dengan algoritma Merge Sort, yaitu proses divide dan combine. Hanya saja Jika pada algoritma merge sort, proses divide, dilakukan dengan cara membagi data menjadi dua buah bagian, dan proses pengurutan terjadi pada proses merging/combine. Maka pada algoritma Quick Sort, terdapat perbedaan.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Divide</h2>
+      <img src="dv.png">
+      <p>Pada algoritma quick sort, pembagian data menjadi dua buah bagian, harus memenuhi ketentuan bahwa, data yang berada di bagian sebelah kiri (bagian data pertama), haruslah data-data yang memiliki nilai lebih kecil dari nilai pivot (tidak harus urut). Sedangkan, data-data yang berada disebelah kanan (bagian data kedua), adalah data-data yang memiliki nilai lebih besar dari nilai pivot.</p>
+      </div>
+
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def partition (A,p,q):
+  x=A[p] #pivot=x=a[p]
+  i=p
+  for j in range(p+1, q+1) :
+    if A[j]<=x:
+      i=i+1
+      A[i],A[j]=A[j],A[i]
+    print(A)
+  A[p],A[i]=A[i],A[p]
+  return i
+a=[37,83,10,1,45,25,12,90,54]
+partition(a,0,len(a)-1)
+print(a)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+[37, 83, 10, 1, 45, 25, 12, 90, 54]
+[37, 10, 83, 1, 45, 25, 12, 90, 54]
+[37, 10, 1, 83, 45, 25, 12, 90, 54]
+[37, 10, 1, 83, 45, 25, 12, 90, 54]
+[37, 10, 1, 25, 45, 83, 12, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[12, 10, 1, 25, 37, 83, 45, 90, 54]  
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>combine</h2>
+      <img src="c.png">
+      <p>Tahap kedua pada algoritma quicsort adalah tahapan combine. Pada tahapan ini, hanya memerintahkan partisi yang berulang kali. Data yang sudah dipartisi, akan terdiri dari dua bagian data, yaitu bagian pertama dan kedua. Bagian pertama dilakukan partisi lagi, menjadi dua buah bagian, begitu juga bagian kedua, begitu seterusnya, sampai tidak ada data lagi yang akan dipartisi. Sehingga hasil akhir adalah, data akan terurut.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def Quicksort(A,p,q):
+ if p < q:
+    r=partition(A,p,q)
+    Quicksort(A, p, r-1)
+    Quicksort(A, r+1, q) 
+a=[37,83,10,1,45,25,12,90,54]
+Quicksort(a,0,len(a)-1)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+[37, 83, 10, 1, 45, 25, 12, 90, 54]
+[37, 10, 83, 1, 45, 25, 12, 90, 54]
+[37, 10, 1, 83, 45, 25, 12, 90, 54]
+[37, 10, 1, 83, 45, 25, 12, 90, 54]
+[37, 10, 1, 25, 45, 83, 12, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[37, 10, 1, 25, 12, 83, 45, 90, 54]
+[12, 10, 1, 25, 37, 83, 45, 90, 54]
+[12, 10, 1, 25, 37, 83, 45, 90, 54]
+[12, 10, 1, 25, 37, 83, 45, 90, 54]
+[1, 10, 12, 25, 37, 83, 45, 90, 54]
+[1, 10, 12, 25, 37, 83, 45, 90, 54]
+[1, 10, 12, 25, 37, 83, 45, 90, 54]
+[1, 10, 12, 25, 37, 83, 45, 54, 90]
+[1, 10, 12, 25, 37, 54, 45, 83, 90]
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="counting" class="materi-page">
+      <h2>Counting Sort</h2>
+
+      <div class="card">
+      <h2>Pengertian Counting Sort</h2>
+      <img src="cof.png">
+      <p>algoritma sorting yang memiliki waktu komputasi lebih rendah dibandingkan kedua algoritma sebelumnya (merge sort dan quick sort), yaitu counting sort. Pada algoritma ini, masing-masing data yang akan diurutkan, dihitung jumlahnya terlebih dahulu. Sehingga ketika jumlah masing-masing data telah diketahui, maka data-data ini akan mudah ditempatkan ke dalam indeks masing-masing. Misalkan terdapat data [4, 3, 1, 2, 4, 2, 1, 1], maka akan dilakukan terlebih dahulu, perhitungan jumlah masing-masing data, yaitu : data-'1' berjumlah tiga data, sehingga akan menempati posisi indeks ke-0 sampai dengan indeks ke-2 data-'2' berjumlah dua buah data, sehingga akan menempati indeks ke-3 sampai dengan ke-4. data-'3' berjumlah satu buah data, sehingga hanya akan menempati indeks ke-5, sedangkan data-'4' berjumlah dua buah data, dan kedua data ini akan menempati indeks ke-6 dan ke-7.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+def countingSort(A,k):
+  C=[]
+  B=[]
+  for i in range(k+1):
+    C.append(0)
+  for j in range(len(A)):
+    C[A[j]]=C[A[j]]+1
+    B.append(0)
+  for i in range(1,k+1):
+   C[i]=C[i]+C[i-1]
+  for j in range(len(A)-1,-1,-1):
+    B[C[A[j]]-1]=A[j]
+    C[A[j]]=C[A[j]]-1
+  return(B)
+a_list = [54, 26, 93, 17, 1, 31, 2, 55, 20,93,20,3,4,5]
+countingSort(a_list,93)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+[1, 2, 3, 4, 5, 17, 20, 20, 26, 31, 54, 55, 93, 93]
+      </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="linkedlist" class="materi-page">
+      <h2>Linked List</h2>
+
+      <div class="card">
+      <h2>Pengertian Linked List</h2>
+      <img src="lk.png">
+      <p>Linked List adalah struktur data yang terdiri dari kumpulan node (simpul) yang saling terhubung satu sama lain menggunakan pointer atau link.</p>
+      </div>
+      
+      <div class="card">
+        <h2>Sytax Class</h2>
+        <pre>
+class namaClass:
+  def_init_():
+  def namaMethod():
+        </pre>
+      </div>
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+
+        current = self.head
+        while current.next:
+            current = current.next
+
+        current.next = new_node
+
+    def display(self):
+        current = self.head
+
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+
+        print("NULL")
+
+ll = LinkedList()
+
+ll.append(10)
+ll.append(20)
+ll.append(30)
+
+ll.display()
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Output</h2>
+      <pre>
+10 -> 20 -> 30 -> NULL 
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>String dan List</h2>
+        <p>Suatu variabel yang berbentuk lists ataupun string, memiliki dua buah elemen yang terkandung di dalam variabel tersebut, yaitu nilai atau yang disebut dengan state/property, serta method atau fungsi, yang dapat digunakan untuk mengolah nilai pada variabel tersebut.Method atau fungsi yang melekat pada suatu variabel dapat diakses dengan menggunakan syntax</p>
+      </div>
+      <div class="card">
+        <h2>Syntax membuat objek dengan tipe data class</h2><pre>
+namaObjek.NamaMethod()
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>Istilah dalam PBO</h2>
+        <ul>
+          <li>class, tipe data yang tidak hanya berisi data tetapi juga method</li>
+          <li>object, suatu variabel dengan tipe data class</li>
+          <li>state, property, bagian data dari suatu class yang berisi nilai, dapat berupa string, integer, float</li>
+          <li>method, fungsi yang melekat pada class</li>
+          <li>constructor, fungsi yang dijalankan oleh python ketika pertama kali suatu objek dibuat. Method constructor ini dibuat dengan cara mendefinisikan fungsi _ init _ (dua underscore)</li>
+          <li>self, merupakan suatu argumen atau parameter spesial agar nilai balik dari method dikembalikan ke objek itu sendiri. Argumen ini tidak perlu dipanggil (walaupun sudah didefinisikan)pada saat pemanggilan method</li>
+          <li>instance, suatu objek yang telah dibuat</li>
+          <li>override, mendefinisikan kembali fungsi-fungsi umum yang sudah ada, agar sesuai dengan
+kebutuhan programmer</li>
+        </ul>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+    <div id="tree" class="materi-page">
+      <h2>Tree</h2>
+
+      <div class="card">
+      <h2>Pengertian Tree</h2>
+      <img src="trf.png">
+      <p> Tree merupakan struktur data yang berbentuk non linear, berbeda dengan struktur data stack, queue, ataupun deque. Bentuk Tree di computer science hampir sama dengan tree yang terdapat pada ekosistem biologi, yaitu keduanya memiliki root, leaves, dan branches. Hanya saja, jika pada ekosistem biologi, akar terletak di bagian paling bawah dan daun ataupun batang terletak diatasnya, maka tree pada computer science agak sedikit berbeda, yaitu, akar terletak pada bagian paling atas, sedangkan daun dan cabangnya berada di bawahnya.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Tree</h2>
+      <p>Pada computer science, pencarian solusi dimulai dari root, bergerak ke bawah mengikuti cabangnya atau edge, sampai dengan leaves atau daun. Informasi yang terdapat pada daun inilah yang merupakan solusi yang dicari.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Istilah dalam Tree</h2>
+      <ul>
+        <li>Node, merupakan bagian dari tree yang menyimpan informasi atau juga disebut sebagai key</li>
+        <li>Edge, yang menghubungkan antara node yang satu dengan yang lain. Hanya ada satu edge yang masuk ke dalam node, dan satu atau lebih edge yang keluar dari suatu node</li>
+        <li>Root, node yang terletak di paling atas, tidak ada edge yang masuk ke dalam node root ini, tapi root mempunyai satu atau lebih dari satu edge yang keluar</li>
+        <li>path, merupakan urutan node dari root sampai tujuan, misalkan computer --> D: --> Mata Kuliah --> Struktur Data</li>
+        <li>children, merupakan node-node yang memiliki edge yang masuk dari node yang sama.Misalkan program files, users, dan windows merupakan children, krn memiliki edge masuk yang sama-sama berasal dari node C</li>
+        <li>Parent, node yang memiliki edge yang keluar dari node tersebut, misalkan node C: adalah parent dari program files, users, dan windows</li>
+        <li>Siblings, adalah node-node yang berasal dari parent yang sama</li>
+        <li>subtree, kumpulan dari node dan edge yang terdiri dari parent dan semua node setelah parent</li>
+        <li>leaf node, node yang tidak memiliki edge yang keluar, node yang tidak memiliki children</li>
+        <li>level, tingkatan dari node. Root merupakan level ke-0, semakin kebawah maka level dari node tersebut semakin besar, misalkan struktur data berada di level ke-3</li>
+        <li>height, merupakan tinggi tree, nilai dari height ini adalah level maksimum dari tree</li>
+      </ul>
+      </div>
+      
+      <div class="card">
+      <h2>Binary Tree</h2>
+      <img src="bt.png">
+      <p>Binary tree merupakan tree dimana setiap parent hanya memiliki dua buah atau satu node children saja. Karena didalam binary tree terdiri node dimana setiap node memiliki informasi mengenai nilai node dan edge (method untuk menambahkan node baru pada tree), maka tree ataupun binary tree ini akan lebih mudah diimplementasikan dengan menggunakan tipe data class.</p>
+      </div>
+      
+      <div class="card">
+      <h2>Code</h2>
+      <pre>
+class BinaryTree:
+  def __init__(self, root):
+    self.key = root
+    self.leftChild = None
+    self.rightChild = None
+myTree=BinaryTree(10)
+print(myTree.leftChild)
+      </pre>
+      </div>
+
+      <div class="card">
+      <h2>Ouput</h2>
+      <pre>
+None
+      </pre>
+      </div>
+
+      <div class="card">
+        <h2>Code Class BinaryTree</h2>
+        <pre>
+class BinaryTree:
+  def __init__(self, root):
+    self.key = root
+    self.leftChild = None
+    self.rightChild = None
+  def insertLeft(self, new_node):
+    if self.leftChild == None:
+      self.leftChild = BinaryTree(new_node)
+    else:
+      t = BinaryTree(new_node)
+      t.leftChild = self.leftChild
+      self.leftChild = t
+  def insertRight(self, new_node):
+    if self.rightChild == None:
+     self.rightChild = BinaryTree(new_node)
+    else:
+      t = BinaryTree(new_node)
+      t.rightChild = self.rightChild
+      self.rightChild = t
+  def getRightChild(self):
+    return self.rightChild
+  def getLeftChild(self):
+    return self.leftChild
+  def setRootVal(self, obj):
+    self.key = obj
+  def getRootVal(self):
+    return self.key
+        </pre>
+      </div>
+      <button class="back-btn" onclick="goHome()">Kembali</button>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Website Materi Struktur Data</p>
+    <i>Sirril Aisyiah</i>
+  </footer>
+
+  <script>
+    function showMateri(id) {
+      document.getElementById('homePage').style.display = 'none';
+
+      let pages = document.querySelectorAll('.materi-page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+
+      document.getElementById(id).classList.add('active');
+    }
+
+    function goHome() {
+      document.getElementById('homePage').style.display = 'block';
+
+      let pages = document.querySelectorAll('.materi-page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+    }
+  </script>
+
+</body>
+</html>
